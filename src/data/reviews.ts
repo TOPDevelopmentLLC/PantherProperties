@@ -13,7 +13,7 @@ export const reviews: Review[] = [
     author: 'Arlie',
     location: 'Chicago, IL',
     date: 'Today',
-    text: 'Excellent place. old world charm, spacious. Balconies were a nice touch. Nicholas was  communicative and responsive. Super easy and close street parking. We enjoyed our  stay.',
+    text: 'Excellent place. old world charm, spacious. Balconies were a nice touch. Nicholas was communicative and responsive. Super easy and close street parking. We enjoyed our stay.',
     propertySlug: 'carriage-house-apartment',
   },
   {
