@@ -19,10 +19,9 @@ export default function ReviewCard({ author, location, date, text }: ReviewCardP
   return (
     <article className={styles.card}>
       <div className={styles.ratingRow}>
-        <span className={styles.stars}>
+        <span className={styles.stars} role="img" aria-label="Rated 5 out of 5 stars">
           <StarRating />
         </span>
-        <span>5/5 Reviews</span>
       </div>
       <div className={styles.body}>
         <p className={`${styles.text} ${isLong && !expanded ? styles.clamped : ''}`}>&ldquo;{text}&rdquo;</p>
