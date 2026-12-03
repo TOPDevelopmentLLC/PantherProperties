@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getPropertyBySlug } from '../data/properties'
-import { reviews } from '../data/reviews'
+import { getReviewsForProperty } from '../data/reviews'
 import hostNicholas from '../assets/host-nicholas.jpg'
 import ReviewCard from '../components/ReviewCard'
 import PhotoLightbox from '../components/PhotoLightbox'
@@ -25,6 +25,7 @@ export default function PropertyDetailPage() {
     )
   }
 
+  const latestReviews = getReviewsForProperty(property.slug).slice(0, 3)
   const [mainImage, ...thumbImages] = property.galleryImages
   const mapQuery = encodeURIComponent(property.address ?? `${property.locationTitle}, USA`)
   const mapEmbedSrc = `https://maps.google.com/maps?q=${mapQuery}&z=14&output=embed`
@@ -233,30 +234,32 @@ export default function PropertyDetailPage() {
         </div>
       </section>
 
-      <section className={styles.reviewsSection}>
-        <div className="container">
-          <div className={styles.reviewsHeading}>
-            <span className={styles.eyebrow}>Guest Reviews</span>
-            <h2 className={styles.reviewsTitle}>What Our Guests Say</h2>
-          </div>
+      {latestReviews.length > 0 && (
+        <section className={styles.reviewsSection}>
+          <div className="container">
+            <div className={styles.reviewsHeading}>
+              <span className={styles.eyebrow}>Guest Reviews</span>
+              <h2 className={styles.reviewsTitle}>What Our Guests Say</h2>
+            </div>
 
-          <div className={styles.reviewGrid}>
-            {reviews.map((review) => (
-              <ReviewCard
-                key={review.id}
-                author={review.author}
-                location={review.location}
-                date={review.date}
-                text={review.text}
-              />
-            ))}
-          </div>
+            <div className={styles.reviewGrid}>
+              {latestReviews.map((review) => (
+                <ReviewCard
+                  key={review.id}
+                  author={review.author}
+                  location={review.location}
+                  date={review.date}
+                  text={review.text}
+                />
+              ))}
+            </div>
 
-          <Link to="/reviews" className={styles.readAll}>
-            Read all 301 reviews
-          </Link>
-        </div>
-      </section>
+            <Link to="/reviews" className={styles.readAll}>
+              Read more reviews
+            </Link>
+          </div>
+        </section>
+      )}
     </>
   )
 }

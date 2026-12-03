@@ -9,7 +9,7 @@ import StarRating from '../components/StarRating'
 import Faq from '../components/Faq'
 import CtaBand from '../components/CtaBand'
 import { featuredProperties } from '../data/properties'
-import { reviews, reviewStats } from '../data/reviews'
+import { homeReviews, reviewStats } from '../data/reviews'
 import styles from './HomePage.module.css'
 
 const featuredCardOverrides: Record<string, { name: string; cardDescription: string; to?: string }> = {
@@ -80,7 +80,7 @@ export default function HomePage() {
           <ReviewHighlights tone="dark" className={styles.reviewHighlights} />
 
           <div className={styles.reviewGrid}>
-            {reviews.map((review) => (
+            {homeReviews.map((review) => (
               <ReviewCard
                 key={review.id}
                 author={review.author}

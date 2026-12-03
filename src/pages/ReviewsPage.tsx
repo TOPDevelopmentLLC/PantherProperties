@@ -11,15 +11,10 @@ export default function ReviewsPage() {
   const [activeSlug, setActiveSlug] = useState<string | null>(null)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
-  const filteredReviews = useMemo(() => {
-    const pool = activeSlug ? reviews.filter((review) => review.propertySlug === activeSlug) : reviews
-    if (pool.length === 0) return []
-    const repeated = []
-    for (let i = 0; i < PAGE_SIZE * 2; i += 1) {
-      repeated.push({ ...pool[i % pool.length], id: `${pool[i % pool.length].id}-${i}` })
-    }
-    return repeated
-  }, [activeSlug])
+  const filteredReviews = useMemo(
+    () => (activeSlug ? reviews.filter((review) => review.propertySlug === activeSlug) : reviews),
+    [activeSlug],
+  )
 
   const visibleReviews = filteredReviews.slice(0, visibleCount)
 

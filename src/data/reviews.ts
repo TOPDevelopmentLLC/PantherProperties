@@ -1,3 +1,5 @@
+import { guestReviews } from './guestReviews'
+
 export interface Review {
   id: string
   author: string
@@ -8,32 +10,19 @@ export interface Review {
   propertySlug: string
 }
 
-export const reviews: Review[] = [
-  {
-    id: 'arlie',
-    author: 'Arlie',
-    location: 'Chicago, IL',
-    date: 'Today',
-    text: 'Excellent place. old world charm, spacious. Balconies were a nice touch. Nicholas was communicative and responsive. Super easy and close street parking. We enjoyed our stay.',
-    propertySlug: 'carriage-house-apartment',
-  },
-  {
-    id: 'rachel',
-    author: 'Rachel',
-    location: 'Atlanta, GA',
-    date: 'July 2026',
-    text: "This is a great place with easy access to a lot of fun things to do in Pittsburgh! The bed was also one of the most comfortable I've ever had in an Airbnb!",
-    propertySlug: 'pbgh-sunrise',
-  },
-  {
-    id: 'manny',
-    author: 'Manny',
-    location: 'New Orleans, LA',
-    date: 'June 2026',
-    text: 'This was a pleasant one bedroom stay on a nice street, with ample parking. Enjoyed the shower, tub, and sky lights. Thank you for your hospitality.',
-    propertySlug: 'pbgh-garden',
-  },
-]
+/** All imported guest reviews, newest first. See scripts/import-reviews.mjs. */
+export const reviews: Review[] = guestReviews
+
+/** Review ids shown on the home page, in display order. */
+const homeReviewIds = ['pbgh-garden-arlie-2026-08', 'pbgh-east-view-rachel-2026-07', 'tiny-house-roxanne-2026-06']
+
+export const homeReviews: Review[] = homeReviewIds
+  .map((id) => reviews.find((review) => review.id === id))
+  .filter((review): review is Review => review !== undefined)
+
+export function getReviewsForProperty(slug: string): Review[] {
+  return reviews.filter((review) => review.propertySlug === slug)
+}
 
 export const featuredTestimonial = {
   text: 'Nick is an excellent host, very proactive, responsive, and helpful! The location is fabulous, within easy walking distance to so many attractions, restaurants and beautiful walking trails. I definitely recommend!',
