@@ -1,4 +1,5 @@
 import { guestReviews } from './guestReviews'
+import { properties } from './properties'
 
 export interface Review {
   id: string
@@ -30,7 +31,8 @@ export const featuredTestimonial = {
 }
 
 export const reviewStats = {
-  total: 301,
+  /** Sum of every property's Airbnb listing review count (all star ratings). */
+  total: properties.reduce((sum, property) => sum + property.reviewCount, 0),
   airbnbRating: 5,
   superhostRating: 4.99,
   mostCommonRating: '5★',

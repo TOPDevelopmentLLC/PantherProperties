@@ -92,7 +92,7 @@ export default function HomePage() {
           </div>
 
           <Link to="/reviews" className={styles.readAllButton}>
-            Read All {reviewStats.total} Reviews
+            Read More Reviews
           </Link>
         </div>
       </section>
