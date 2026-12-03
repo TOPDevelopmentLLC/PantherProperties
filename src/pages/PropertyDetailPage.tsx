@@ -254,7 +254,7 @@ export default function PropertyDetailPage() {
               ))}
             </div>
 
-            <Link to="/reviews" className={styles.readAll}>
+            <Link to={`/reviews?property=${property.slug}`} className={styles.readAll}>
               Read more reviews
             </Link>
           </div>

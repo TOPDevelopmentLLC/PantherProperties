@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { reviews, reviewFilters } from '../data/reviews'
 import ReviewCard from '../components/ReviewCard'
 import ReviewHighlights from '../components/ReviewHighlights'
@@ -8,7 +9,10 @@ import styles from './ReviewsPage.module.css'
 const PAGE_SIZE = 9
 
 export default function ReviewsPage() {
-  const [activeSlug, setActiveSlug] = useState<string | null>(null)
+  // The property filter lives in the URL (?property=<slug>) so property pages can link straight to it.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const requestedSlug = searchParams.get('property')
+  const activeSlug = reviewFilters.some((filter) => filter.slug === requestedSlug) ? requestedSlug : null
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
   const filteredReviews = useMemo(
@@ -19,7 +23,7 @@ export default function ReviewsPage() {
   const visibleReviews = filteredReviews.slice(0, visibleCount)
 
   function handleFilter(slug: string | null) {
-    setActiveSlug(slug)
+    setSearchParams(slug ? { property: slug } : {}, { replace: true })
     setVisibleCount(PAGE_SIZE)
   }
 
