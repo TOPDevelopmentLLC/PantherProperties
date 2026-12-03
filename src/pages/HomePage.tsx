@@ -4,6 +4,7 @@ import aerialNeighborhood from '../assets/aerial-neighborhood.jpg'
 import mostLivableCorner from '../assets/most-livable-corner.jpg'
 import neighborhoodBed from '../assets/neighborhood-bed.jpg'
 import ReviewCard from '../components/ReviewCard'
+import ReviewHighlights from '../components/ReviewHighlights'
 import StarRating from '../components/StarRating'
 import Faq from '../components/Faq'
 import CtaBand from '../components/CtaBand'
@@ -76,6 +77,8 @@ export default function HomePage() {
             <h2 className={styles.reviewsTitle}>What Our Guests Say</h2>
           </div>
 
+          <ReviewHighlights tone="dark" className={styles.reviewHighlights} />
+
           <div className={styles.reviewGrid}>
             {reviews.map((review) => (
               <ReviewCard
@@ -88,8 +91,8 @@ export default function HomePage() {
             ))}
           </div>
 
-          <Link to="/reviews" className={styles.readAll}>
-            Read All Reviews
+          <Link to="/reviews" className={styles.readAllButton}>
+            Read All {reviewStats.total} Reviews
           </Link>
         </div>
       </section>
