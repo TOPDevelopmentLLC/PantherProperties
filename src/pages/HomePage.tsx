@@ -69,6 +69,31 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className={styles.reviewsSection}>
+        <div className="container">
+          <div className={styles.reviewsHeader}>
+            <span className={styles.eyebrow}>Guest Reviews</span>
+            <h2 className={styles.reviewsTitle}>What Our Guests Say</h2>
+          </div>
+
+          <div className={styles.reviewGrid}>
+            {reviews.map((review) => (
+              <ReviewCard
+                key={review.id}
+                author={review.author}
+                location={review.location}
+                date={review.date}
+                text={review.text}
+              />
+            ))}
+          </div>
+
+          <Link to="/reviews" className={styles.readAll}>
+            Read All Reviews
+          </Link>
+        </div>
+      </section>
+
       <section className={styles.about}>
         <div className={`container ${styles.aboutGrid}`}>
           <div>
@@ -138,31 +163,6 @@ export default function HomePage() {
         <Link to="/properties" className={styles.neighborhoodButton}>
           Explore Properties
         </Link>
-      </section>
-
-      <section className={styles.reviewsSection}>
-        <div className="container">
-          <div className={styles.reviewsHeader}>
-            <span className={styles.eyebrow}>Guest Reviews</span>
-            <h2 className={styles.reviewsTitle}>What Our Guests Say</h2>
-          </div>
-
-          <div className={styles.reviewGrid}>
-            {reviews.map((review) => (
-              <ReviewCard
-                key={review.id}
-                author={review.author}
-                location={review.location}
-                date={review.date}
-                text={review.text}
-              />
-            ))}
-          </div>
-
-          <Link to="/reviews" className={styles.readAll}>
-            Read All Reviews
-          </Link>
-        </div>
       </section>
 
       <section className={styles.livable}>
