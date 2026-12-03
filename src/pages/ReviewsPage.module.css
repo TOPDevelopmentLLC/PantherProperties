@@ -32,66 +32,8 @@
   text-align: right;
 }
 
-.statsBar {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: var(--color-ink);
-  border-radius: var(--radius-md);
-  padding: 32px 24px;
-  margin-bottom: 32px;
-}
-
-.stat {
-  text-align: center;
-  color: var(--color-text-on-dark-muted);
-}
-
-.statValue {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  color: var(--color-white);
-  display: block;
-  margin-bottom: 6px;
-}
-
-.statStars {
-  color: var(--color-star);
-}
-
-.statLabel {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.testimonial {
-  background: var(--color-cream);
-  border-left: 3px solid var(--color-ink);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  padding: 40px 48px;
+.highlights {
   margin-bottom: 48px;
-}
-
-.testimonialText {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.4rem;
-  line-height: 1.5;
-  margin-bottom: 20px;
-  color: var(--color-ink);
-}
-
-.testimonialMeta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-}
-
-.testimonialStars {
-  color: var(--color-ink);
-  letter-spacing: 2px;
 }
 
 .filters {
@@ -159,21 +101,8 @@
     text-align: left;
   }
 
-  .statsBar {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
   .reviewGrid {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .testimonial {
-    padding: 28px;
-  }
-
-  .testimonialText {
-    font-size: 1.15rem;
   }
 }
 
