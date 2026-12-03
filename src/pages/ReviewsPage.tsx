@@ -1,30 +1,29 @@
 import { useMemo, useState } from 'react'
-import { reviews, featuredTestimonial, reviewStats, reviewFilters } from '../data/reviews'
+import { useSearchParams } from 'react-router-dom'
+import { reviews, reviewFilters } from '../data/reviews'
 import ReviewCard from '../components/ReviewCard'
-import StarRating from '../components/StarRating'
+import ReviewHighlights from '../components/ReviewHighlights'
 import CtaBand from '../components/CtaBand'
 import styles from './ReviewsPage.module.css'
 
 const PAGE_SIZE = 9
 
 export default function ReviewsPage() {
-  const [activeSlug, setActiveSlug] = useState<string | null>(null)
+  // The property filter lives in the URL (?property=<slug>) so property pages can link straight to it.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const requestedSlug = searchParams.get('property')
+  const activeSlug = reviewFilters.some((filter) => filter.slug === requestedSlug) ? requestedSlug : null
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
-  const filteredReviews = useMemo(() => {
-    const pool = activeSlug ? reviews.filter((review) => review.propertySlug === activeSlug) : reviews
-    if (pool.length === 0) return []
-    const repeated = []
-    for (let i = 0; i < PAGE_SIZE * 2; i += 1) {
-      repeated.push({ ...pool[i % pool.length], id: `${pool[i % pool.length].id}-${i}` })
-    }
-    return repeated
-  }, [activeSlug])
+  const filteredReviews = useMemo(
+    () => (activeSlug ? reviews.filter((review) => review.propertySlug === activeSlug) : reviews),
+    [activeSlug],
+  )
 
   const visibleReviews = filteredReviews.slice(0, visibleCount)
 
   function handleFilter(slug: string | null) {
-    setActiveSlug(slug)
+    setSearchParams(slug ? { property: slug } : {}, { replace: true })
     setVisibleCount(PAGE_SIZE)
   }
 
@@ -43,32 +42,7 @@ export default function ReviewsPage() {
             </p>
           </div>
 
-          <div className={styles.statsBar}>
-            <div className={styles.stat}>
-              <span className={styles.statValue}>{reviewStats.total}</span>
-              <span className={styles.statLabel}>Total Reviews</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={`${styles.statValue} ${styles.statStars}`}><StarRating count={reviewStats.airbnbRating} /></span>
-              <span className={styles.statLabel}>Airbnb Rating</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.statValue}>{reviewStats.superhostRating}</span>
-              <span className={styles.statLabel}>Airbnb Superhost Rating</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.statValue}>{reviewStats.mostCommonRating}</span>
-              <span className={styles.statLabel}>Most Common Rating</span>
-            </div>
-          </div>
-
-          <div className={styles.testimonial}>
-            <p className={styles.testimonialText}>&ldquo;{featuredTestimonial.text}&rdquo;</p>
-            <div className={styles.testimonialMeta}>
-              <span className={styles.testimonialStars}><StarRating /></span>
-              <span>{featuredTestimonial.author}</span>
-            </div>
-          </div>
+          <ReviewHighlights className={styles.highlights} />
 
           <div className={styles.filters} role="tablist" aria-label="Filter reviews by property">
             {reviewFilters.map((filter) => (

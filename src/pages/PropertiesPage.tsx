@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { properties } from '../data/properties'
-import { featuredTestimonial, reviewStats } from '../data/reviews'
-import StarRating from '../components/StarRating'
+import ReviewHighlights from '../components/ReviewHighlights'
 import Faq from '../components/Faq'
 import CtaBand from '../components/CtaBand'
 import styles from './PropertiesPage.module.css'
@@ -62,32 +61,7 @@ export default function PropertiesPage() {
             </div>
           </div>
 
-          <div className={styles.statsBar}>
-            <div className={styles.stat}>
-              <span className={styles.statValue}>{reviewStats.total}</span>
-              <span className={styles.statLabel}>Total Reviews</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={`${styles.statValue} ${styles.statStars}`}><StarRating count={reviewStats.airbnbRating} /></span>
-              <span className={styles.statLabel}>Airbnb Rating</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.statValue}>{reviewStats.superhostRating}</span>
-              <span className={styles.statLabel}>Airbnb Superhost Rating</span>
-            </div>
-            <div className={styles.stat}>
-              <span className={styles.statValue}>{reviewStats.mostCommonRating}</span>
-              <span className={styles.statLabel}>Most Common Rating</span>
-            </div>
-          </div>
-
-          <div className={styles.testimonial}>
-            <p className={styles.testimonialText}>&ldquo;{featuredTestimonial.text}&rdquo;</p>
-            <div className={styles.testimonialMeta}>
-              <span className={styles.testimonialStars}><StarRating /></span>
-              <span>{featuredTestimonial.author}</span>
-            </div>
-          </div>
+          <ReviewHighlights />
         </div>
       </section>
 

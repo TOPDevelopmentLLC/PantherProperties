@@ -4,9 +4,13 @@ import aerialNeighborhood from '../assets/aerial-neighborhood.jpg'
 import mostLivableCorner from '../assets/most-livable-corner.jpg'
 import neighborhoodBed from '../assets/neighborhood-bed.jpg'
 import ReviewCard from '../components/ReviewCard'
+import ReviewHighlights from '../components/ReviewHighlights'
+import StarRating from '../components/StarRating'
 import Faq from '../components/Faq'
 import CtaBand from '../components/CtaBand'
 import { featuredProperties } from '../data/properties'
+import { homeReviews, reviewStats } from '../data/reviews'
+import styles from './HomePage.module.css'
 
 const featuredCardOverrides: Record<string, { name: string; cardDescription: string; to?: string }> = {
   'pbgh-sunrise': {
@@ -15,8 +19,6 @@ const featuredCardOverrides: Record<string, { name: string; cardDescription: str
     to: '/properties#guesthouse-bnb',
   },
 }
-import { reviews } from '../data/reviews'
-import styles from './HomePage.module.css'
 
 export default function HomePage() {
   return (
@@ -41,6 +43,15 @@ export default function HomePage() {
           <Link to="/properties" className={styles.heroButton}>
             Explore Properties
           </Link>
+          <Link to="/reviews" className={styles.heroRating}>
+            <span className={styles.heroRatingStars}>
+              <StarRating />
+            </span>
+            <span>
+              {reviewStats.superhostRating} Superhost rating · {reviewStats.total} guest reviews
+            </span>
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
         </div>
       </section>
 
@@ -56,6 +67,33 @@ export default function HomePage() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
+        </div>
+      </section>
+
+      <section className={styles.reviewsSection}>
+        <div className="container">
+          <div className={styles.reviewsHeader}>
+            <span className={styles.eyebrow}>Guest Reviews</span>
+            <h2 className={styles.reviewsTitle}>What Our Guests Say</h2>
+          </div>
+
+          <ReviewHighlights tone="dark" className={styles.reviewHighlights} />
+
+          <div className={styles.reviewGrid}>
+            {homeReviews.map((review) => (
+              <ReviewCard
+                key={review.id}
+                author={review.author}
+                location={review.location}
+                date={review.date}
+                text={review.text}
+              />
+            ))}
+          </div>
+
+          <Link to="/reviews" className={styles.readAllButton}>
+            Read More Reviews
+          </Link>
         </div>
       </section>
 
@@ -128,31 +166,6 @@ export default function HomePage() {
         <Link to="/properties" className={styles.neighborhoodButton}>
           Explore Properties
         </Link>
-      </section>
-
-      <section className={styles.reviewsSection}>
-        <div className="container">
-          <div className={styles.reviewsHeader}>
-            <span className={styles.eyebrow}>Guest Reviews</span>
-            <h2 className={styles.reviewsTitle}>What Our Guests Say</h2>
-          </div>
-
-          <div className={styles.reviewGrid}>
-            {reviews.map((review) => (
-              <ReviewCard
-                key={review.id}
-                author={review.author}
-                location={review.location}
-                date={review.date}
-                text={review.text}
-              />
-            ))}
-          </div>
-
-          <Link to="/reviews" className={styles.readAll}>
-            Read All Reviews
-          </Link>
-        </div>
       </section>
 
       <section className={styles.livable}>
