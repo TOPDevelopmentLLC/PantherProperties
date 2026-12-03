@@ -3,7 +3,7 @@ import styles from './ReviewCard.module.css'
 
 interface ReviewCardProps {
   author: string
-  location: string
+  location?: string
   date: string
   text: string
 }
@@ -22,7 +22,7 @@ export default function ReviewCard({ author, location, date, text }: ReviewCardP
         <span className={styles.avatarFallback} aria-hidden="true">{author.charAt(0)}</span>
         <div>
           <p className={styles.name}>{author}</p>
-          <p className={styles.meta}>{location} · {date}</p>
+          <p className={styles.meta}>{location ? `${location} · ${date}` : date}</p>
         </div>
       </footer>
     </article>

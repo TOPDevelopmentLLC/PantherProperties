@@ -1,7 +1,8 @@
 export interface Review {
   id: string
   author: string
-  location: string
+  /** Guest's hometown as shown on Airbnb; not every guest lists one. */
+  location?: string
   date: string
   text: string
   propertySlug: string
