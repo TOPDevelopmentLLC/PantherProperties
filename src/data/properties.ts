@@ -92,7 +92,6 @@ export interface Property {
   vrboUrl?: string
   bookingUrl?: string
   heroSubtitle: string
-  rating: number
   reviewCount: number
   guestFavorite: boolean
   overviewTitle: string
@@ -127,7 +126,6 @@ export const properties: Property[] = [
     gridImage: carriageHouseGalleryBed,
     airbnbUrl: 'https://www.airbnb.com/rooms/45548553',
     heroSubtitle: 'Tiny home · 2 guests · 1 bedroom · 2 beds · 1 bath',
-    rating: 4.88,
     reviewCount: 129,
     guestFavorite: true,
     overviewTitle: 'A comfortable Squirrel Hill stay',
@@ -170,7 +168,6 @@ export const properties: Property[] = [
     airbnbUrl: 'https://www.airbnb.com/rooms/957761741551479770',
     vrboUrl: 'https://www.vrbo.com/4999402',
     heroSubtitle: 'Short-term stay · Point Breeze · Pittsburgh',
-    rating: 4.88,
     reviewCount: 34,
     guestFavorite: true,
     overviewTitle: 'About This Property',
@@ -210,7 +207,6 @@ export const properties: Property[] = [
     airbnbUrl: 'https://www.airbnb.com/rooms/47486756',
     bookingUrl: 'https://www.booking.com/hotel/us/point-breeze-guest-house.html?hotel_id=6475130',
     heroSubtitle: 'Short-term stay · Point Breeze · Pittsburgh',
-    rating: 4.88,
     reviewCount: 90,
     guestFavorite: true,
     overviewTitle: 'About This Property',
@@ -250,7 +246,6 @@ export const properties: Property[] = [
     airbnbUrl: 'https://www.airbnb.com/rooms/42703538',
     bookingUrl: 'https://www.booking.com/hotel/us/point-breeze-guest-house.html?hotel_id=6475130',
     heroSubtitle: 'Short-term stay · Point Breeze · Pittsburgh',
-    rating: 4.88,
     reviewCount: 31,
     guestFavorite: true,
     overviewTitle: 'About This Property',
@@ -290,7 +285,6 @@ export const properties: Property[] = [
     airbnbUrl: 'https://www.airbnb.com/rooms/43624046',
     bookingUrl: 'https://www.booking.com/hotel/us/point-breeze-guest-house.html?hotel_id=6475130',
     heroSubtitle: 'Short-term stay · Point Breeze · Pittsburgh',
-    rating: 4.88,
     reviewCount: 7,
     guestFavorite: true,
     overviewTitle: 'About This Property',
@@ -330,7 +324,6 @@ export const properties: Property[] = [
     airbnbUrl: 'https://www.airbnb.com/rooms/44153085',
     bookingUrl: 'https://www.booking.com/hotel/us/point-breeze-guest-house.html?hotel_id=6475130',
     heroSubtitle: 'Short-term stay · Point Breeze · Pittsburgh',
-    rating: 4.88,
     reviewCount: 61,
     guestFavorite: true,
     overviewTitle: 'About This Property',

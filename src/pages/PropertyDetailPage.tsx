@@ -43,7 +43,11 @@ export default function PropertyDetailPage() {
     )
   }
 
-  const latestReviews = getReviewsForProperty(property.slug).slice(0, 3)
+  // The site shows the five-star Airbnb reviews the client chose for each unit (see
+  // scripts/import-reviews.mjs), so the count shown is the count of those reviews.
+  const unitReviews = getReviewsForProperty(property.slug)
+  const fiveStarReviewCount = unitReviews.length
+  const latestReviews = unitReviews.slice(0, 3)
   const [mainImage, ...thumbImages] = property.galleryImages
   const mapQuery = encodeURIComponent(property.address ?? `${property.locationTitle}, USA`)
   const mapEmbedSrc = `https://maps.google.com/maps?q=${mapQuery}&z=14&output=embed`
@@ -59,8 +63,8 @@ export default function PropertyDetailPage() {
           <h1 className={styles.heroTitle}>{property.name}</h1>
           <p className={styles.heroMeta}>{property.heroSubtitle}</p>
           <p className={styles.heroRating}>
-            <span className={styles.heroStar}>★</span> {property.rating.toFixed(2)} · {property.reviewCount} Airbnb
-            reviews {property.guestFavorite && <> · Guest favorite</>}
+            <span className={styles.heroStar}>★</span> {fiveStarReviewCount} five-star Airbnb reviews
+            {property.guestFavorite && <> · Guest favorite</>}
           </p>
         </div>
       </section>
@@ -167,7 +171,7 @@ export default function PropertyDetailPage() {
                 <p className={styles.cardEyebrow}>Booking Options</p>
                 <h3 className={styles.cardTitle}>Choose how you book</h3>
                 <p className={styles.cardRating}>
-                  ★ {property.rating.toFixed(2)} · {property.reviewCount} reviews
+                  ★ {fiveStarReviewCount} five-star reviews
                 </p>
                 <p className={styles.cardNote}>Only platforms available for this property are shown. No dates are preselected.</p>
                 <div className={styles.bookingButtons}>
