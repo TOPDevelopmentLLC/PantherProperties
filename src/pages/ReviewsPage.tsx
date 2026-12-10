@@ -1,17 +1,29 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import type { MetaFunction } from 'react-router'
 import { reviews, reviewFilters } from '../data/reviews'
 import ReviewCard from '../components/ReviewCard'
 import ReviewHighlights from '../components/ReviewHighlights'
 import CtaBand from '../components/CtaBand'
+import { useHydrated } from '../lib/useHydrated'
+import { SITE_NAME, pageMeta } from '../seo'
 import styles from './ReviewsPage.module.css'
+
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: `Guest Reviews | ${SITE_NAME}`,
+    description: "Authentic reviews from our guests on Airbnb, from people who've stayed with us in Pittsburgh's East End.",
+  })
 
 const PAGE_SIZE = 9
 
 export default function ReviewsPage() {
   // The property filter lives in the URL (?property=<slug>) so property pages can link straight to it.
+  // The prerendered /reviews page always shows every review, so the filter is applied only once
+  // the page has hydrated; otherwise a visitor landing on ?property=... would not match the HTML.
   const [searchParams, setSearchParams] = useSearchParams()
-  const requestedSlug = searchParams.get('property')
+  const isHydrated = useHydrated()
+  const requestedSlug = isHydrated ? searchParams.get('property') : null
   const activeSlug = reviewFilters.some((filter) => filter.slug === requestedSlug) ? requestedSlug : null
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 

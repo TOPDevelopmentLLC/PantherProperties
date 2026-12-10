@@ -1,6 +1,14 @@
 import { type FormEvent, useState } from 'react'
+import type { MetaFunction } from 'react-router'
 import CtaBand from '../components/CtaBand'
+import { SITE_NAME, pageMeta } from '../seo'
 import styles from './ContactPage.module.css'
+
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: `Contact | ${SITE_NAME}`,
+    description: 'Questions about availability, property details, or anything else? We respond personally and promptly.',
+  })
 
 const CONTACT_LAMBDA_URL = 'https://kw5f3ncvonsdcfuupoclag5itu0hbgjv.lambda-url.us-east-1.on.aws/'
 

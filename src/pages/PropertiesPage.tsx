@@ -1,9 +1,19 @@
 import { Link } from 'react-router-dom'
+import type { MetaFunction } from 'react-router'
 import { properties } from '../data/properties'
 import ReviewHighlights from '../components/ReviewHighlights'
 import Faq from '../components/Faq'
 import CtaBand from '../components/CtaBand'
+import { SITE_NAME, pageMeta } from '../seo'
 import styles from './PropertiesPage.module.css'
+
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: `Our Properties | ${SITE_NAME}`,
+    description:
+      "Individually managed short-term rentals in Squirrel Hill and Point Breeze, in Pittsburgh's East End. " +
+      'See the Carriage House Apartment, the Tiny House and the guest house suites.',
+  })
 
 export default function PropertiesPage() {
   return (

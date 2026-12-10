@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import type { MetaFunction } from 'react-router'
 import heroBridge from '../assets/hero-bridge.jpg'
 import aerialNeighborhood from '../assets/aerial-neighborhood.jpg'
 import mostLivableCorner from '../assets/most-livable-corner.jpg'
@@ -10,7 +11,16 @@ import Faq from '../components/Faq'
 import CtaBand from '../components/CtaBand'
 import { featuredProperties } from '../data/properties'
 import { homeReviews, reviewStats } from '../data/reviews'
+import { SITE_NAME, pageMeta } from '../seo'
 import styles from './HomePage.module.css'
+
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: `${SITE_NAME} | Short-Term Rentals in Pittsburgh`,
+    description:
+      'Unique short-term stays in Squirrel Hill and Point Breeze, close to CMU, Pitt, Chatham, the hospitals ' +
+      `and Bakery Square. ${reviewStats.superhostRating} Superhost rating across ${reviewStats.total} guest reviews.`,
+  })
 
 const featuredCardOverrides: Record<string, { name: string; cardDescription: string; to?: string }> = {
   'pbgh-sunrise': {
