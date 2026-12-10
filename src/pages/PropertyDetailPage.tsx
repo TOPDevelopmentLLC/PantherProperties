@@ -1,12 +1,29 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import type { MetaFunction } from 'react-router'
 import { getPropertyBySlug } from '../data/properties'
 import { getReviewsForProperty } from '../data/reviews'
 import hostNicholas from '../assets/host-nicholas.jpg'
 import ReviewCard from '../components/ReviewCard'
 import PhotoLightbox from '../components/PhotoLightbox'
 import { useIsApplePlatform } from '../lib/platform'
+import { SITE_NAME, notFoundMeta, pageMeta } from '../seo'
 import styles from './PropertyDetailPage.module.css'
+
+function withPeriod(text: string): string {
+  return /[.!?]$/.test(text) ? text : `${text}.`
+}
+
+export const meta: MetaFunction = ({ params }) => {
+  const property = getPropertyBySlug(params.slug)
+  if (!property) return notFoundMeta
+  return pageMeta({
+    title: `${property.name} in ${property.neighborhood} | ${SITE_NAME}`,
+    description:
+      `${withPeriod(property.cardDescription)} A short-term stay in ${property.neighborhood}, ` +
+      `with ${property.reviewCount} Airbnb reviews.`,
+  })
+}
 
 export default function PropertyDetailPage() {
   const { slug } = useParams<{ slug: string }>()

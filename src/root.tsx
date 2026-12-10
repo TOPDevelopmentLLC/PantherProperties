@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react'
-import { Links, Meta, Outlet, Scripts } from 'react-router'
+import { Links, Meta, Outlet, Scripts, type MetaFunction } from 'react-router'
 import ScrollToTop from './components/ScrollToTop'
+import { SITE_NAME } from './seo'
 import './index.css'
+
+// Each page's own meta export replaces this; it only shows on the SPA fallback page.
+export const meta: MetaFunction = () => [{ title: SITE_NAME }]
 
 // The HTML document shell (this replaces index.html). React Router renders it for every page.
 export function Layout({ children }: { children: ReactNode }) {

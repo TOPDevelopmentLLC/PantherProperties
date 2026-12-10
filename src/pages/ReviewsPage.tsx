@@ -1,10 +1,18 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import type { MetaFunction } from 'react-router'
 import { reviews, reviewFilters } from '../data/reviews'
 import ReviewCard from '../components/ReviewCard'
 import ReviewHighlights from '../components/ReviewHighlights'
 import CtaBand from '../components/CtaBand'
+import { SITE_NAME, pageMeta } from '../seo'
 import styles from './ReviewsPage.module.css'
+
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: `Guest Reviews | ${SITE_NAME}`,
+    description: "Authentic reviews from our guests on Airbnb, from people who've stayed with us in Pittsburgh's East End.",
+  })
 
 const PAGE_SIZE = 9
 

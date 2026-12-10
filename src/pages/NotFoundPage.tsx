@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom'
+import type { MetaFunction } from 'react-router'
 import CtaBand from '../components/CtaBand'
+import { notFoundMeta } from '../seo'
 import styles from './NotFoundPage.module.css'
+
+export const meta: MetaFunction = () => notFoundMeta
 
 export default function NotFoundPage() {
   return (
