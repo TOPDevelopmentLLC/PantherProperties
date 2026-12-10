@@ -43,7 +43,7 @@ jobs:
 
       # Deploy all assets
       - name: Sync to S3
-        run: aws s3 sync dist/ s3://${{ vars.S3_BUCKET }}/ --delete
+        run: aws s3 sync build/client/ s3://${{ vars.S3_BUCKET }}/ --delete
 
       # Optional: set better cache headers
       - name: Cache headers (index.html no-cache)
