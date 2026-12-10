@@ -45,10 +45,15 @@ jobs:
       - name: Sync to S3
         run: aws s3 sync build/client/ s3://${{ vars.S3_BUCKET }}/ --delete
 
-      # Optional: set better cache headers
-      - name: Cache headers (index.html no-cache)
+      # Every page is its own prerendered HTML file (index.html, properties/*/index.html,
+      # 404/index.html, __spa-fallback.html, ...). Mark all of them no-cache so browsers never keep
+      # an old page that points at JS/CSS files the --delete sync above has already removed.
+      - name: Cache headers (all HTML no-cache)
         run: |
-          aws s3 cp s3://${{ vars.S3_BUCKET }}/index.html s3://${{ vars.S3_BUCKET }}/index.html \
+          aws s3 cp s3://${{ vars.S3_BUCKET }}/ s3://${{ vars.S3_BUCKET }}/ \
+            --recursive \
+            --exclude "*" \
+            --include "*.html" \
             --metadata-directive REPLACE \
             --content-type text/html \
             --cache-control "no-cache, no-store, must-revalidate"
