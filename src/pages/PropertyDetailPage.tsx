@@ -5,13 +5,14 @@ import { getReviewsForProperty } from '../data/reviews'
 import hostNicholas from '../assets/host-nicholas.jpg'
 import ReviewCard from '../components/ReviewCard'
 import PhotoLightbox from '../components/PhotoLightbox'
-import { isApplePlatform } from '../lib/platform'
+import { useIsApplePlatform } from '../lib/platform'
 import styles from './PropertyDetailPage.module.css'
 
 export default function PropertyDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const property = getPropertyBySlug(slug)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const isApple = useIsApplePlatform()
 
   if (!property) {
     return (
@@ -29,8 +30,8 @@ export default function PropertyDetailPage() {
   const [mainImage, ...thumbImages] = property.galleryImages
   const mapQuery = encodeURIComponent(property.address ?? `${property.locationTitle}, USA`)
   const mapEmbedSrc = `https://maps.google.com/maps?q=${mapQuery}&z=14&output=embed`
-  const mapLinkHref = isApplePlatform()
-    ? `https://maps.apple.com/?q=${mapQuery}`
+  const mapLinkHref = isApple
+    ?`https://maps.apple.com/?q=${mapQuery}`
     : `https://www.google.com/maps/search/?api=1&query=${mapQuery}`
 
   return (
