@@ -16,4 +16,12 @@ export default {
       '/404',
     ]
   },
+  // Opt in to React Router 8 behavior early, so the upgrade from 7 is a smaller step.
+  future: {
+    v8_middleware: true,
+    v8_splitRouteModules: true,
+    v8_viteEnvironmentApi: true,
+    v8_passThroughRequests: true,
+    v8_trailingSlashAwareDataRequests: true,
+  },
 } satisfies Config
